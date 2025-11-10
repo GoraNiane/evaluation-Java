@@ -1,0 +1,21 @@
+import java.util.Arrays;
+
+public class Ex3 {
+    public static void main(String[] args) {
+        int[] tab = {5, 2, 8, 1, 3};
+        selectionSort(tab);
+        System.out.println("Tableau trie : " + Arrays.toString(tab));
+    }
+
+    public static void selectionSort(int[] t) {
+        for (int i = 0; i < t.length - 1; i++) {
+            int minIndex = i;
+            for (int j = i + 1; j < t.length; j++) {
+                if (t[j] < t[minIndex]) minIndex = j;
+            }
+            int temp = t[i];
+            t[i] = t[minIndex];
+            t[minIndex] = temp;
+        }
+    }
+}
